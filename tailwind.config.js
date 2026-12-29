@@ -1,0 +1,1 @@
+export default {content:['./index.html','./src/**/*.{js,jsx}'],theme:{extend:{colors:{pine:'#06281f',leaf:'#087a45',mint:'#eaf7ef',sun:'#ffc53d',ink:'#10231c'},fontFamily:{display:['"Bricolage Grotesque"','sans-serif'],sans:['Manrope','sans-serif']}}},plugins:[]}
