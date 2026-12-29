@@ -23,6 +23,7 @@ const lessons = [
   { tab: 'Music', title: 'Rising notes', note: 'Sa Re Ga Ma', d: 'M20 110 H80 V85 H140 V60 H200 V35 H260 V12 H300' },
 ]
 const LESSON_SECONDS = 7
+const hl = 'box-decoration-clone rounded-md bg-gradient-to-r from-[#FFE3D3] to-[#FFF1E9] px-1.5 py-0.5 font-extrabold text-[#C2410C]'
 
 const css = `
 @keyframes hero-marquee { to { transform: translateX(-50%) } }
@@ -164,11 +165,10 @@ export default function Hero() {
               ))}
             </h1>
 
-            <motion.p {...rise(0.55)} className="mx-auto mt-5 max-w-xl text-balance text-[0.95rem] font-medium leading-7 text-slate-700 sm:text-lg sm:leading-8 lg:mx-0 lg:text-pretty">
-              Turn your passion for teaching into opportunity. Establish your own online teaching platform and promote your classes with our dedicated marketing support — completely free of cost.
-            </motion.p>
-            <motion.p {...rise(0.65)} className="mx-auto mt-4 max-w-xl rounded-2xl border border-[#FF6B2C]/25 bg-gradient-to-r from-[#FFF1E9] to-white px-4 py-3 text-balance text-sm font-bold leading-6 shadow-sm sm:text-base lg:mx-0">
-              No investment. No marketing charges. Just take the first step towards your online teaching journey.
+            <motion.p {...rise(0.55)} className="mx-auto mt-5 max-w-xl text-base font-semibold leading-8 text-slate-700 sm:text-lg sm:leading-9 lg:mx-0 lg:text-xl">
+              Turn your passion for teaching into opportunity. Launch your own online teaching platform with{' '}
+              <mark className={hl}>zero investment</mark> and <mark className={hl}>free marketing support</mark>. Reach more students, share your expertise, and grow your teaching career.{' '}
+              <span className="font-extrabold text-[#4F46E5]">Take the first step towards your online teaching journey today.</span>
             </motion.p>
 
             <motion.div {...rise(0.75)} className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
