@@ -27,23 +27,34 @@ const LESSON_SECONDS = 7
 const css = `
 @keyframes hero-marquee { to { transform: translateX(-50%) } }
 @keyframes hero-spin { to { transform: translate(-50%, -50%) rotate(360deg) } }
-.hero-track { animation: hero-marquee 40s linear infinite; }
-.hero-reverse { animation-direction: reverse; animation-duration: 48s; }
+.hero-track { animation: hero-marquee 32s linear infinite; }
+.hero-wave { animation: hero-wave 3.6s ease-in-out infinite; }
+@keyframes hero-wave { 0%, 100% { transform: translateY(-4px) rotate(-1deg) } 50% { transform: translateY(4px) rotate(1deg) } }
+.hero-shine { left: -30%; transform: skewX(-20deg); animation: hero-shine 4s ease-in-out infinite; }
+@keyframes hero-shine { 0%, 60% { left: -30% } 100% { left: 130% } }
+.hero-reverse { animation-direction: reverse; animation-duration: 38s; }
 .hero-marquee:hover .hero-track { animation-play-state: paused; }
 .hero-beam { animation: hero-spin 6s linear infinite; }
 .hero-3d { background: linear-gradient(145deg, color-mix(in srgb, var(--c) 60%, white), var(--c) 55%, color-mix(in srgb, var(--c) 70%, black)); box-shadow: 0 5px 0 color-mix(in srgb, var(--c) 55%, black), 0 12px 18px -4px var(--c), inset 0 2px 2px rgba(255,255,255,.55), inset 0 -3px 4px rgba(0,0,0,.25); animation: hero-bob 3.2s ease-in-out infinite; }
 .hero-3d svg { filter: drop-shadow(0 2px 1px rgba(0,0,0,.4)); }
 @keyframes hero-bob { 0%, 100% { transform: perspective(300px) rotateY(-22deg) rotateX(10deg) translateY(0) } 50% { transform: perspective(300px) rotateY(22deg) rotateX(-6deg) translateY(-4px) } }
-@media (prefers-reduced-motion: reduce) { .hero-track, .hero-beam, .hero-3d { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-track, .hero-beam, .hero-3d, .hero-wave, .hero-shine { animation: none; } }
 `
 
 function Row({ items, reverse }) {
   return (
-    <div className={`hero-track flex w-max ${reverse ? 'hero-reverse' : ''}`}>
+    <div className={`hero-track flex w-max py-2 ${reverse ? 'hero-reverse' : ''}`}>
       {[...items, ...items, ...items, ...items].map(([name, Icon, color], i) => (
-        <div key={i} className="mr-3 flex items-center gap-2 whitespace-nowrap rounded-2xl sm:gap-3 border border-white/10 bg-white/[0.06] py-2 pl-2 pr-4 text-xs sm:py-2.5 sm:pl-2.5 sm:pr-6 font-semibold backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/[0.14] sm:mr-4 sm:text-base">
-          <span className="hero-3d grid h-9 w-9 place-items-center rounded-2xl sm:h-11 sm:w-11" style={{ '--c': color, animationDelay: `${(i % 8) * -0.4}s` }}><Icon size={22} strokeWidth={2.4} /></span>
-          Teach {name}
+        <div key={i} className="hero-wave mr-3 sm:mr-4" style={{ animationDelay: `${(i % 8) * -0.45}s` }}>
+          <div className="group relative flex items-center gap-2 overflow-hidden whitespace-nowrap rounded-full border-2 bg-white py-1.5 pl-1.5 pr-4 text-xs font-bold transition duration-300 hover:scale-110 sm:gap-3 sm:pr-6 sm:text-base"
+            style={{ borderColor: `${color}40`, boxShadow: `0 10px 22px -10px ${color}`, background: `linear-gradient(135deg, #fff 45%, ${color}1f)` }}>
+            <span className="hero-shine pointer-events-none absolute inset-y-0 w-8 bg-white/80 blur-sm" style={{ animationDelay: `${(i % 8) * 0.4}s` }} />
+            <span className="hero-3d grid h-9 w-9 place-items-center rounded-full text-white sm:h-11 sm:w-11" style={{ '--c': color, animationDelay: `${(i % 8) * -0.4}s` }}>
+              <Icon size={20} strokeWidth={2.4} className="transition-transform duration-500 group-hover:rotate-[360deg]" />
+            </span>
+            <span className="relative">Teach {name}</span>
+            <Sparkles size={14} className="relative" style={{ color }} />
+          </div>
         </div>
       ))}
     </div>
@@ -117,22 +128,21 @@ export default function Hero() {
 
         <div className="mx-auto grid w-full max-w-7xl flex-1 content-center items-center gap-6 px-4 pb-8 pt-24 sm:px-8 sm:pt-28 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
           <div className="min-w-0 text-center lg:text-left">
-            <motion.div {...rise(0)} className="relative mb-6 inline-block max-w-full">
-              <motion.span aria-hidden className="absolute inset-0 rounded-full border-2 border-[#4F46E5]" {...loop({ scale: [1, 1.12], opacity: [0.5, 0] }, 2, 'easeOut')} />
-              <div className="relative overflow-hidden rounded-full p-[2px] shadow-xl shadow-[#4F46E5]/40">
-                <span aria-hidden className="hero-beam absolute left-1/2 top-1/2 aspect-square w-[110%] -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(#4F46E5,#FF6B2C,#c7d2fe,#4F46E5)]" />
-                <p className="relative flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-b from-[#7C74FF] via-[#4F46E5] to-[#3730A3] px-3.5 py-2 text-[0.65rem] font-bold text-white shadow-[inset_0_1px_1px_rgba(255,255,255,.6)] min-[360px]:text-[0.72rem] sm:px-5 sm:text-sm">
-                  <span aria-hidden className="pointer-events-none absolute inset-x-3 top-0.5 h-[45%] rounded-full bg-gradient-to-b from-white/40 to-transparent" />
-                  {!still && <motion.span aria-hidden className="pointer-events-none absolute inset-y-0 w-10 -skew-x-12 bg-white/45 blur-sm" initial={{ left: '-25%' }} animate={{ left: '125%' }} transition={{ duration: 1.1, repeat: Infinity, repeatDelay: 2 }} />}
-                  <motion.span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-[#FF6B2C]" {...loop({ scale: [1, 1.6, 1] }, 1.6)} />
-                  <span className="relative">Empowering the Next Generation of Educators</span>
+            <motion.div {...rise(0)} className="relative mb-6 inline-block max-w-full" whileHover={{ y: -3, scale: 1.03 }}>
+              <div aria-hidden className="absolute inset-x-6 -bottom-2 h-5 rounded-full bg-gradient-to-r from-[#4F46E5] to-[#FF6B2C] opacity-40 blur-xl" />
+              <div className="relative overflow-hidden rounded-full p-[2px] shadow-lg shadow-[#4F46E5]/30">
+                <span aria-hidden className="hero-beam absolute left-1/2 top-1/2 aspect-square w-[110%] -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(#c7d2fe,#c7d2fe_50%,#818CF8_68%,#4F46E5_80%,#FF8A3D_92%,#c7d2fe)]" />
+                <p className="relative flex items-center gap-2 rounded-full bg-gradient-to-b from-white to-[#EEF1FF] py-1 pl-1 pr-3 text-[0.65rem] font-semibold text-[#0F1535] shadow-[inset_0_1px_1px_#fff] min-[360px]:text-[0.72rem] sm:gap-3 sm:pr-5 sm:text-sm">
+                  <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#FFB37A] to-[#FF6B2C] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,.5)] sm:h-7 sm:w-7">
+                    <motion.span className="grid place-items-center" {...loop({ rotate: [0, 15, -15, 0], scale: [1, 1.15, 1] }, 3)}>
+                      <Sparkles size={14} />
+                    </motion.span>
+                  </span>
+                  <motion.span className="bg-[linear-gradient(110deg,#0F1535_40%,#FF6B2C_50%,#0F1535_60%)] bg-[length:250%_100%] bg-clip-text text-transparent" {...loop({ backgroundPosition: ['100% 0%', '0% 0%'] }, 3.5, 'linear')}>
+                    Empowering the Next Generation of Educators
+                  </motion.span>
                 </p>
               </div>
-              {[['-right-3 -top-3', 0], ['-bottom-3 -left-2', 1]].map(([pos, d]) => (
-                <motion.span key={pos} aria-hidden className={`absolute ${pos} text-[#FF6B2C]`} {...(still ? {} : { animate: { scale: [0.4, 1.1, 0.4], rotate: [0, 90, 180] }, transition: { duration: 2, delay: d, repeat: Infinity } })}>
-                  <Sparkles size={16} />
-                </motion.span>
-              ))}
             </motion.div>
 
             <h1 className="text-[clamp(1.4rem,7.6vw,3rem)] font-extrabold leading-[1.18] tracking-tight lg:text-[2.6rem] xl:text-[3.35rem]">
@@ -205,16 +215,17 @@ export default function Hero() {
               <Megaphone size={16} className="text-[#FF6B2C]" /> Free marketing support
             </motion.div>
 
-            {/* rotating light border */}
+            {/* rotating light border, gently floating */}
+            <motion.div {...loop({ y: [0, -10, 0] }, 5)}>
             <motion.div style={{ rotateX, rotateY }} className="relative overflow-hidden rounded-[2rem] p-[2px] shadow-2xl shadow-[#4F46E5]/40">
-              <div aria-hidden className="hero-beam absolute left-1/2 top-1/2 aspect-square w-[160%] -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,#1d2455,#4F46E5,#1d2455_35%,#1d2455_55%,#FF8A3D,#1d2455_85%)]" />
-              <div className="relative rounded-[calc(2rem-2px)] bg-[#0F1535] p-2.5 text-white sm:p-3">
+              <div aria-hidden className="hero-beam absolute left-1/2 top-1/2 aspect-square w-[160%] -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,#e0e7ff,#4F46E5,#e0e7ff_35%,#e0e7ff_55%,#FF8A3D,#e0e7ff_85%)]" />
+              <div className="relative rounded-[calc(2rem-2px)] bg-gradient-to-br from-white via-[#F4F5FF] to-[#FFF1E9] p-2.5 text-[#0F1535] sm:p-3">
                 <motion.div aria-hidden style={{ background: glare }} className="pointer-events-none absolute inset-0 z-10 rounded-[inherit]" />
                 <div className="flex items-center justify-between px-2 py-2 text-sm">
                   <span className="flex items-center gap-2 font-bold">
                     <motion.span aria-hidden className="h-2.5 w-2.5 rounded-full bg-red-500" {...loop({ boxShadow: ['0 0 0 0 rgba(239,68,68,.7)', '0 0 0 8px rgba(239,68,68,0)'] }, 1.4)} />
                     Live class
-                    <span aria-hidden className="font-normal tabular-nums text-white/60">{time}</span>
+                    <span aria-hidden className="font-normal tabular-nums text-slate-500">{time}</span>
                   </span>
                   <span aria-hidden className="flex h-4 items-end gap-1">
                     {[0, 1, 2, 3, 4, 5, 6].map(i => (
@@ -244,9 +255,21 @@ export default function Hero() {
                     <motion.div key={lesson.tab} initial={{ opacity: 0, rotateY: 35, x: 30 }} animate={{ opacity: 1, rotateY: 0, x: 0 }} exit={{ opacity: 0, rotateY: -35, x: -30 }} transition={{ duration: 0.35 }}>
                       <p className="mt-3 text-sm font-bold sm:text-base">{lesson.title}</p>
                       <svg viewBox="0 0 320 125" className="w-full overflow-visible" role="img" aria-label={`Whiteboard drawing: ${lesson.title}`}>
-                        <motion.path d={lesson.d} fill="none" stroke="#4F46E5" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"
+                        <defs>
+                          <linearGradient id="hero-ink" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="300" y2="0">
+                            <stop stopColor="#4F46E5" /><stop offset=".55" stopColor="#A855F7" /><stop offset="1" stopColor="#FF6B2C" />
+                          </linearGradient>
+                        </defs>
+                        <motion.path d={lesson.d} fill="none" stroke="url(#hero-ink)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"
                           style={{ filter: 'drop-shadow(0 6px 6px rgba(79,70,229,.35))' }}
                           initial={{ pathLength: still ? 1 : 0 }} animate={{ pathLength: 1 }} transition={{ duration: 2.2 }} />
+                        {!still && (
+                          <g>
+                            <animateMotion path={lesson.d} dur="2.2s" begin="0.35s" repeatCount="indefinite" />
+                            <circle r="11" fill="#FF8A3D" opacity=".25"><animate attributeName="r" values="7;14;7" dur="0.9s" repeatCount="indefinite" /></circle>
+                            <circle r="5" fill="#FF6B2C" stroke="#fff" strokeWidth="2" />
+                          </g>
+                        )}
                       </svg>
                       <motion.p initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: still ? 0 : 1.6, type: 'spring' }}
                         className="text-center text-lg font-extrabold text-[#FF6B2C] sm:text-xl">{lesson.note}</motion.p>
@@ -262,6 +285,14 @@ export default function Hero() {
                     </AnimatePresence>
                   </div>
 
+                  {!still && ['👏', '❤️', '⭐', '👍'].map((e, i) => (
+                    <motion.span key={e} aria-hidden className="pointer-events-none absolute bottom-3 text-lg" style={{ right: `${6 + (i % 2) * 9}%` }}
+                      animate={{ y: [0, -130], x: [0, i % 2 ? 14 : -14, 0], opacity: [0, 1, 0], scale: [0.5, 1.2, 0.9] }}
+                      transition={{ duration: 2.8, delay: i * 1.3, repeat: Infinity, repeatDelay: 2.4, ease: 'easeOut' }}>
+                      {e}
+                    </motion.span>
+                  ))}
+
                   {!cam && <div className="absolute right-3 top-3 rounded-full bg-[#0F1535] px-3 py-1 text-[0.65rem] font-bold text-white">Camera off</div>}
                 </div>
 
@@ -276,19 +307,20 @@ export default function Hero() {
                 <div className="relative z-20 flex justify-center gap-2 py-2.5 min-[360px]:gap-3">
                   {controls.map(({ label, Icon, on, act }, i) => (
                     <motion.button key={i} type="button" onClick={act} aria-label={label} title={label} whileHover={{ y: -4, scale: 1.1 }} whileTap={{ scale: 0.85 }}
-                      className={`grid h-11 w-11 place-items-center rounded-full ${on ? 'bg-red-500' : 'bg-white/10 hover:bg-[#4F46E5]'}`}>
+                      className={`grid h-11 w-11 place-items-center rounded-full ${on ? 'bg-red-500 text-white' : 'bg-white text-[#4F46E5] shadow-md shadow-[#4F46E5]/20 hover:bg-[#4F46E5] hover:text-white'}`}>
                       <Icon size={18} />
                     </motion.button>
                   ))}
                 </div>
               </div>
             </motion.div>
+            </motion.div>
           </motion.div>
         </div>
 
         {/* subjects carousel */}
-        <div aria-hidden className="hero-marquee space-y-3 overflow-hidden bg-[#0F1535] text-white">
-          <div className="space-y-3 py-4 sm:space-y-4 sm:py-6 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
+        <div aria-hidden className="hero-marquee relative overflow-hidden border-y border-[#4F46E5]/15 bg-gradient-to-r from-[#EEF1FF] via-white to-[#FFF1E9] text-[#0F1535]">
+          <div className="space-y-1 py-3 sm:space-y-2 sm:py-5 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
           <Row items={subjects} />
           <Row items={[...subjects.slice(4), ...subjects.slice(0, 4)]} reverse />
           </div>
