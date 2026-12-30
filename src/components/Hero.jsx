@@ -34,11 +34,13 @@ const css = `
 .hero-shine { left: -30%; transform: skewX(-20deg); animation: hero-shine 4s ease-in-out infinite; }
 @keyframes hero-shine { 0%, 60% { left: -30% } 100% { left: 130% } }
 .hero-reverse { animation-direction: reverse; animation-duration: 38s; }
-.hero-marquee:hover .hero-track { animation-play-state: paused; }
+@media (hover: hover) { .hero-marquee:hover .hero-track { animation-play-state: paused; } }
 .hero-beam { animation: hero-spin 6s linear infinite; }
 .hero-3d { background: linear-gradient(145deg, color-mix(in srgb, var(--c) 60%, white), var(--c) 55%, color-mix(in srgb, var(--c) 70%, black)); box-shadow: 0 5px 0 color-mix(in srgb, var(--c) 55%, black), 0 12px 18px -4px var(--c), inset 0 2px 2px rgba(255,255,255,.55), inset 0 -3px 4px rgba(0,0,0,.25); animation: hero-bob 3.2s ease-in-out infinite; }
 .hero-3d svg { filter: drop-shadow(0 2px 1px rgba(0,0,0,.4)); }
 @keyframes hero-bob { 0%, 100% { transform: perspective(300px) rotateY(-22deg) rotateX(10deg) translateY(0) } 50% { transform: perspective(300px) rotateY(22deg) rotateX(-6deg) translateY(-4px) } }
+#home :is(a, button):focus-visible { outline: 3px solid #4F46E5; outline-offset: 3px; }
+@media (max-width: 639px) { .hero-wave, .hero-shine, .hero-track .hero-3d { animation: none; } .hero-shine { display: none; } }
 @media (prefers-reduced-motion: reduce) { .hero-track, .hero-beam, .hero-3d, .hero-wave, .hero-shine { animation: none; } }
 `
 
@@ -127,7 +129,7 @@ export default function Hero() {
           <div className="absolute inset-0 [background-image:linear-gradient(rgba(79,70,229,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(79,70,229,.08)_1px,transparent_1px)] [background-size:44px_44px] [mask-image:radial-gradient(ellipse_at_top,black,transparent_72%)]" />
         </div>
 
-        <div className="mx-auto grid w-full max-w-7xl flex-1 content-center items-center gap-6 px-4 pb-8 pt-24 sm:px-8 sm:pt-28 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
+        <div className="mx-auto grid w-full max-w-7xl flex-1 content-center items-center gap-6 px-4 pb-8 pt-20 sm:gap-8 sm:px-8 sm:pt-28 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
           <div className="min-w-0 text-center lg:text-left">
             <motion.div {...rise(0)} className="relative mb-6 inline-block max-w-full" whileHover={{ y: -3, scale: 1.03 }}>
               <div aria-hidden className="absolute inset-x-6 -bottom-2 h-5 rounded-full bg-gradient-to-r from-[#4F46E5] to-[#FF6B2C] opacity-40 blur-xl" />
@@ -165,7 +167,7 @@ export default function Hero() {
               ))}
             </h1>
 
-            <motion.p {...rise(0.55)} className="mx-auto mt-5 max-w-xl text-base font-semibold leading-8 text-slate-700 sm:text-lg sm:leading-9 lg:mx-0 lg:text-xl">
+            <motion.p {...rise(0.55)} className="mx-auto mt-5 max-w-xl text-[0.95rem] font-medium leading-7 text-slate-700 sm:text-lg sm:leading-9 lg:mx-0 lg:text-xl">
               Turn your passion for teaching into opportunity. Launch your own online teaching platform with{' '}
               <mark className={hl}>zero investment</mark> and <mark className={hl}>free marketing support</mark>. Reach more students, share your expertise, and grow your teaching career.{' '}
               <span className="font-extrabold text-[#4F46E5]">Take the first step towards your online teaching journey today.</span>
@@ -173,12 +175,12 @@ export default function Hero() {
 
             <motion.div {...rise(0.75)} className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
               <motion.a href="#register" whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }}
-                className="group relative flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-[#FF6B2C] to-[#FF8A3D] px-7 py-4 font-bold text-white shadow-[inset_0_2px_2px_rgba(255,255,255,.45),0_12px_24px_-6px_rgba(255,107,44,.6)]">
+                className="group relative flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-[#FF6B2C] to-[#FF8A3D] px-6 py-3.5 font-bold text-white shadow-[inset_0_2px_2px_rgba(255,255,255,.45),0_12px_24px_-6px_rgba(255,107,44,.6)] sm:px-7 sm:py-4">
                 Start Teaching for Free
                 <ArrowRight size={18} aria-hidden className="transition-transform group-hover:translate-x-1" />
               </motion.a>
               <motion.a href="#how" whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }}
-                className="flex items-center justify-center rounded-full border border-slate-300 bg-white px-7 py-4 font-bold transition-colors hover:border-[#4F46E5] hover:text-[#4F46E5]">
+                className="flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3.5 font-bold transition-colors hover:border-[#4F46E5] hover:text-[#4F46E5] sm:px-7 sm:py-4">
                 How It Works
               </motion.a>
             </motion.div>
@@ -186,7 +188,7 @@ export default function Hero() {
             <ul className="mt-6 grid grid-cols-2 gap-2 text-left text-xs font-semibold sm:gap-3 sm:text-sm">
               {perks.map(([x, Icon, color, , move], i) => (
                 <motion.li key={x} {...rise(0.85 + i * 0.1)} whileHover={{ y: -3 }}
-                  className="flex min-w-0 flex-col items-center justify-start gap-2 rounded-2xl border border-white bg-gradient-to-br from-white to-white/60 px-2 py-3 text-center leading-snug sm:flex-row sm:text-left shadow-md shadow-[#4F46E5]/10 backdrop-blur sm:p-3">
+                  className="flex min-w-0 flex-col items-center justify-start gap-1.5 rounded-2xl border border-white bg-gradient-to-br from-white to-white/60 px-2 py-3 text-center leading-snug shadow-md shadow-[#4F46E5]/10 backdrop-blur sm:flex-row sm:gap-2 sm:p-3 sm:text-left">
                   <span className="hero-3d mb-1 grid h-9 w-9 shrink-0 place-items-center rounded-xl text-white" style={{ '--c': color, animationDelay: `${i * -0.8}s` }}>
                     <motion.span className="grid place-items-center" {...(still ? {} : { animate: move, transition: { duration: 1.6, delay: i * 0.4, repeat: Infinity, repeatDelay: 1.8 } })}>
                       <Icon size={18} strokeWidth={2.5} aria-hidden />
@@ -200,18 +202,18 @@ export default function Hero() {
 
           {/* live classroom */}
           <motion.div initial={{ opacity: 0, scale: 0.9, y: 40 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ type: 'spring', stiffness: 80, damping: 15, delay: 0.3 }}
-            className="relative mx-auto w-full min-w-0 max-w-md py-12 sm:py-9 [perspective:1100px] lg:max-w-lg" onPointerMove={tilt} onPointerLeave={reset}>
+            className="relative mx-auto w-full min-w-0 max-w-md py-2 [perspective:1100px] min-[400px]:py-12 sm:py-9 lg:max-w-lg" onPointerMove={tilt} onPointerLeave={reset}>
             <motion.div aria-hidden className="absolute inset-8 rounded-full bg-gradient-to-tr from-[#4F46E5] to-[#FF8A3D] opacity-30 blur-3xl" {...loop({ opacity: [0.2, 0.45, 0.2], scale: [0.95, 1.08, 0.95] }, 5)} />
 
-            <motion.div aria-hidden className="absolute right-1 top-0 z-10 flex items-center gap-2 rounded-2xl border border-white bg-white/90 px-3 py-2 text-xs font-bold shadow-xl backdrop-blur" {...loop({ y: [0, -8, 0] }, 3.5)}>
-              <span className="hidden -space-x-2 min-[400px]:flex">
+            <motion.div aria-hidden className="absolute right-1 top-0 z-10 hidden items-center gap-2 rounded-2xl border border-white bg-white/90 px-3 py-2 text-xs font-bold shadow-xl backdrop-blur min-[400px]:flex" {...loop({ y: [0, -8, 0] }, 3.5)}>
+              <span className="flex -space-x-2">
                 {students.map(([letter, color]) => (
                   <span key={letter} className="grid h-6 w-6 place-items-center rounded-full border-2 border-white text-[0.6rem] text-white" style={{ background: color }}>{letter}</span>
                 ))}
               </span>
               <Users size={14} className="text-[#4F46E5]" /> Student joined
             </motion.div>
-            <motion.div aria-hidden className="absolute bottom-0 left-2 z-10 flex items-center gap-2 rounded-2xl bg-white px-3 py-2.5 text-xs font-bold shadow-xl" {...loop({ y: [0, 8, 0] }, 4)}>
+            <motion.div aria-hidden className="absolute bottom-0 left-2 z-10 hidden items-center gap-2 rounded-2xl bg-white px-3 py-2.5 text-xs font-bold shadow-xl min-[400px]:flex" {...loop({ y: [0, 8, 0] }, 4)}>
               <Megaphone size={16} className="text-[#FF6B2C]" /> Free marketing support
             </motion.div>
 
@@ -240,7 +242,7 @@ export default function Hero() {
                   <div className="flex flex-wrap gap-1.5">
                     {lessons.map((l, i) => (
                       <button key={l.tab} type="button" onClick={() => setCurrent(i)} aria-pressed={current === i}
-                        className={`relative overflow-hidden rounded-full px-3 py-1.5 text-xs font-bold ${current === i ? 'text-white' : 'text-slate-500'}`}>
+                        className={`relative min-h-10 flex-1 overflow-hidden rounded-full px-3 py-1.5 text-xs font-bold sm:flex-none sm:px-4 ${current === i ? 'text-white' : 'text-slate-500'}`}>
                         {current === i && <motion.span layoutId="lesson-pill" className="absolute inset-0 rounded-full bg-[#4F46E5]" />}
                         {current === i && !still && (
                           <motion.span aria-hidden className="absolute bottom-0 left-0 h-1 w-full origin-left bg-[#FF8A3D]"
@@ -276,7 +278,7 @@ export default function Hero() {
                     </motion.div>
                   </AnimatePresence>
 
-                  <div aria-hidden className="mt-2 flex h-9 items-center">
+                  <div aria-hidden className="mt-2 flex min-h-9 items-center">
                     <AnimatePresence mode="wait">
                       <motion.p key={msg} initial={{ opacity: 0, y: 12, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -12 }}
                         className="rounded-2xl rounded-bl-sm bg-[#0F1535] px-4 py-2 text-xs font-semibold text-white">
@@ -307,7 +309,7 @@ export default function Hero() {
                 <div className="relative z-20 flex justify-center gap-2 py-2.5 min-[360px]:gap-3">
                   {controls.map(({ label, Icon, on, act }, i) => (
                     <motion.button key={i} type="button" onClick={act} aria-label={label} title={label} whileHover={{ y: -4, scale: 1.1 }} whileTap={{ scale: 0.85 }}
-                      className={`grid h-11 w-11 place-items-center rounded-full ${on ? 'bg-red-500 text-white' : 'bg-white text-[#4F46E5] shadow-md shadow-[#4F46E5]/20 hover:bg-[#4F46E5] hover:text-white'}`}>
+                      className={`grid h-11 w-11 place-items-center rounded-full ${on ? 'bg-red-500 text-white' : 'bg-white text-[#4F46E5] shadow-md shadow-[#4F46E5]/20 [@media(hover:hover)]:hover:bg-[#4F46E5] [@media(hover:hover)]:hover:text-white'}`}>
                       <Icon size={18} />
                     </motion.button>
                   ))}
