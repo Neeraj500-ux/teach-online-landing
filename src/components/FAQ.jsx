@@ -1,7 +1,16 @@
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion'
 
-const qa = 'Is it really free to get started?|Yes. You can start your online teaching journey without any upfront investment.;Do I need to pay for marketing?|No. We provide free marketing support to help promote your classes.;Do I need my own website?|No. We help you establish your online teaching platform.;Can I join without teaching experience?|Yes. Aspiring teachers and experienced educators can both register their interest.;What subjects can I teach?|You can teach academic subjects, technical skills, creative arts, professional skills, languages, and other areas of expertise, subject to platform requirements.;Can I teach from home?|Yes. Online teaching allows you to share your knowledge remotely.;Can I earn through this platform?|Online teaching provides potential earning opportunities. Earnings depend on student enrolments, course pricing, and applicable platform terms.;Will you help me promote my classes?|Yes. We provide marketing support to help your classes reach potential learners.;How do I become a teacher?|Complete the registration form, and our team will connect with you regarding onboarding and the next steps.'
-  .split(';').map((x) => x.split('|'))
+const qa = [
+  ['Is it really free to get started?', 'Yes. You can start your online teaching journey without any upfront investment.'],
+  ['Do I need to pay for marketing on Leteski?', 'No. Leteski helps you promote your classes for free.'],
+  ['Do I need my own website?', 'No. Leteski helps you set up your online teaching platform.'],
+  ['Can I sign up on Leteski without teaching experience?', 'Yes. Both first-time teachers and experienced educators can register.'],
+  ['What subjects can I teach?', 'You can teach academic subjects, technical skills, creative arts, professional skills, languages, and other areas of expertise, subject to platform requirements.'],
+  ['Can I teach from home on Leteski?', 'Yes. You can run your online classes from home.'],
+  ['Can I earn through this platform?', 'Online teaching provides potential earning opportunities. Earnings depend on student enrolments, course pricing, and applicable platform terms.'],
+  ['Will Leteski help me promote my classes?', 'Yes. Leteski provides marketing support to help your classes reach potential learners.'],
+  ['How do I become a teacher on Leteski?', 'Complete the teacher registration form. The Leteski team will contact you to explain the next steps.'],
+]
 const colors = ['#4F46E5', '#FF6B2C', '#0EA5A4', '#DB2777', '#7C3AED']
 
 const css = `
@@ -43,7 +52,7 @@ export default function FAQ() {
             <h2 className="text-[clamp(1.6rem,8vw,3rem)] font-extrabold leading-snug tracking-tight">
               <span className="block">Have Questions?</span>
               <motion.span className="block bg-gradient-to-r from-[#4F46E5] via-[#FF6B2C] to-[#4F46E5] bg-[length:200%_auto] bg-clip-text text-transparent" {...loop({ backgroundPosition: ['0% 50%', '200% 50%'] }, 5)}>
-                We Have Answers.
+                Leteski Has Answers.
               </motion.span>
             </h2>
             <motion.div aria-hidden className="mx-auto mt-3 h-1.5 w-32 rounded-full bg-gradient-to-r from-[#4F46E5] to-[#FF6B2C]"

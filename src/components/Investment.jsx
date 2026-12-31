@@ -84,7 +84,7 @@ export default function Investment() {
 
           <div className="mx-auto max-w-2xl space-y-3 font-semibold leading-7 sm:text-lg sm:leading-8">
             {[
-              'We believe financial barriers should never stop you from pursuing your passion for teaching.',
+              'Leteski believes everyone should have the chance to teach, regardless of budget.',
               'Start your journey without worrying about upfront setup or promotional expenses.',
             ].map((line, i) => (
               <motion.div key={line} initial={{ opacity: 0, x: i ? 40 : -40 }} whileInView={{ opacity: 1, x: 0 }}

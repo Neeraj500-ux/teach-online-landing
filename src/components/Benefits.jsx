@@ -4,7 +4,7 @@ import { config } from '../config'
 
 const items = [
   ['Zero Investment', 'Start your online teaching career without upfront investment.', '#22C55E'],
-  ['Your Own Teaching Platform', 'Establish your digital teaching presence with our dedicated platform support.', '#6366F1'],
+  ['Your Own Teaching Platform', 'Set up your online classes with support from Leteski.', '#6366F1'],
   ['Free Marketing Support', 'Promote your classes and reach potential learners without marketing charges.', '#FF8A3D'],
   ['Teach From Anywhere', 'Share your knowledge from the comfort of your home or wherever you prefer.', '#38BDF8'],
   ['Build Your Personal Brand', 'Create your own identity and grow your presence as an online educator.', '#DB2777'],

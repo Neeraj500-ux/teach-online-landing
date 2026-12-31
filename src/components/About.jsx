@@ -78,16 +78,16 @@ export default function About() {
               Your Knowledge. Your Platform. Your Future.
             </motion.p>
             <motion.h2 {...rise(0.12)} className="mt-5 text-balance text-[clamp(1.65rem,8vw,1.875rem)] font-extrabold leading-tight tracking-tight sm:text-4xl xl:text-5xl">
-              We Make Online Teaching{' '}
+              Leteski Makes Online Teaching{' '}
               <span className="about-gradient bg-gradient-to-r from-[#4F46E5] via-[#FF6B2C] to-[#4F46E5] bg-[length:200%_auto] bg-clip-text text-transparent">
                 Accessible to Everyone.
               </span>
             </motion.h2>
             <motion.p {...rise(0.2)} className="mx-auto mt-5 max-w-2xl text-base font-semibold leading-8 text-slate-700 sm:text-lg lg:mx-0">
-              We believe that every talented educator deserves an opportunity to share their knowledge without financial or technical barriers.
+              Every educator deserves the chance to share their knowledge without financial or technical barriers.
             </motion.p>
             <motion.p {...rise(0.26)} className="mx-auto mt-3 max-w-2xl leading-7 text-slate-600 lg:mx-0">
-              Our platform helps teachers, trainers, and passionate individuals. Whether you’re an experienced teacher or just starting out, we’re here to support your digital teaching journey.
+              Whether you’re an experienced teacher, a trainer or just starting out, Leteski helps you set up and promote your online classes.
             </motion.p>
             <motion.a {...rise(0.32)} href="#benefits" whileHover={{ y: -4, scale: 1.03, transition: { duration: 0.25 } }} whileTap={{ scale: 0.96 }}
               className="group relative mt-8 flex w-full touch-manipulation items-center justify-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-[#FF6B2C] to-[#FF8A3D] py-2 pl-6 pr-2 font-bold text-white shadow-[inset_0_2px_2px_rgba(255,255,255,.45),0_18px_32px_-10px_rgba(255,107,44,.75)] sm:inline-flex sm:w-auto sm:pl-8">
@@ -100,7 +100,7 @@ export default function About() {
           </div>
         </div>
 
-        {/* what we help with */}
+        {/* Teaching support */}
         <ul className="mx-auto mt-14 grid max-w-md gap-5 md:max-w-7xl md:grid-cols-3">
           {points.map(([Icon, title, text, color], i) => (
             <motion.li key={title} {...rise(i * 0.15)} whileHover={{ y: -10, transition: { duration: 0.25 } }}

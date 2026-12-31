@@ -57,7 +57,7 @@ export default function WhyUs() {
 
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
-            <motion.p {...rise()} className="mb-4 inline-block rounded-full border border-[#FF6B2C]/30 bg-white px-4 py-1.5 text-sm font-bold text-[#C2410C] shadow-md shadow-[#FF6B2C]/20">Your Growth. Our Commitment.</motion.p>
+            <motion.p {...rise()} className="mb-4 inline-block rounded-full border border-[#FF6B2C]/30 bg-white px-4 py-1.5 text-sm font-bold text-[#C2410C] shadow-md shadow-[#FF6B2C]/20">Leteski’s Commitment to Teachers</motion.p>
             <h2 className="text-[clamp(0.9rem,4.7vw,2.9rem)] font-extrabold leading-snug tracking-tight">
               <motion.span {...rise(0.1)} className="block whitespace-nowrap">More Than a Platform.</motion.span>
               <motion.span {...rise(0.25)} className="block whitespace-nowrap">
@@ -69,7 +69,7 @@ export default function WhyUs() {
             <motion.div aria-hidden className="mx-auto mt-3 h-1.5 w-40 rounded-full bg-gradient-to-r from-[#4F46E5] to-[#FF6B2C]"
               initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={inView} transition={{ delay: 0.5, duration: 0.8 }} />
             <motion.p {...rise(0.2)} className="mx-auto mt-5 max-w-3xl text-base font-medium leading-8 text-slate-700 sm:text-lg">
-              We're building an ecosystem where educators can focus on sharing knowledge instead of worrying about the challenges of getting started.
+              Leteski helps you set up your teaching platform and reach students so you can focus on your lessons.
             </motion.p>
           </div>
 
@@ -108,12 +108,12 @@ export default function WhyUs() {
           <motion.div {...rise()} className="relative mt-6 overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#0F1535] to-[#312E81] px-5 py-10 text-center text-white shadow-2xl shadow-[#4F46E5]/40 sm:mt-12 sm:px-10">
             <h3 className="text-2xl font-extrabold leading-snug sm:text-4xl">
               <motion.span className="block" initial={{ opacity: 0, x: -60 }} whileInView={{ opacity: 1, x: 0 }} viewport={inView} transition={{ delay: 0.2, duration: 0.6 }}>You Bring the Knowledge.</motion.span>
-              <motion.span className="block text-[#FF8A3D]" initial={{ opacity: 0, x: 60 }} whileInView={{ opacity: 1, x: 0 }} viewport={inView} transition={{ delay: 0.45, duration: 0.6 }}>We Bring the Support.</motion.span>
+              <motion.span className="block text-[#FF8A3D]" initial={{ opacity: 0, x: 60 }} whileInView={{ opacity: 1, x: 0 }} viewport={inView} transition={{ delay: 0.45, duration: 0.6 }}>Leteski Brings the Support.</motion.span>
             </h3>
-            <p className="mx-auto mt-4 max-w-xl leading-7 text-white/80">Together, we can create meaningful learning experiences and new opportunities for educators.</p>
+            <p className="mx-auto mt-4 max-w-xl leading-7 text-white/80">Share what you know, reach new learners and grow as a teacher.</p>
             <motion.a href="#register" whileHover={{ y: -3, scale: 1.04 }} whileTap={{ scale: 0.96 }}
               className="relative mt-6 flex w-full items-center justify-center overflow-hidden rounded-full bg-gradient-to-r from-[#FF6B2C] to-[#FF8A3D] px-6 py-3.5 text-base font-extrabold shadow-lg shadow-[#FF6B2C]/50 sm:inline-flex sm:w-auto sm:px-8 sm:text-lg">
-              Join Our Teaching Community
+              Join Leteski’s Teaching Community
               <span aria-hidden className="why-shine absolute inset-y-0 w-8 bg-white/50 blur-sm" />
             </motion.a>
           </motion.div>

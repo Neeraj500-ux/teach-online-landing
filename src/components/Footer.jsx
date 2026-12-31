@@ -184,7 +184,7 @@ export default function Footer() {
   return (
     <MotionConfig reducedMotion="user">
       <footer id="footer" onPointerMove={moveSpot}
-        className="ft relative isolate overflow-hidden bg-[#0E1535] pb-24 text-white md:pb-0">
+        className="ft relative isolate overflow-hidden bg-[#0E1535] text-white">
         <style>{styles}</style>
         <Wave />
         {[['-left-32 top-0 bg-[#818CF8]/25', 60], ['-right-32 top-1/3 bg-[#FF8A3D]/20', -60]].map(([pos, x]) => (

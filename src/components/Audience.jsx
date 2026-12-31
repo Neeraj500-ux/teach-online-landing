@@ -45,7 +45,7 @@ export default function Audience() {
           <h2 className="mx-auto mt-4 max-w-3xl text-[clamp(1.6rem,6vw,2.75rem)] font-extrabold leading-tight tracking-tight">
             If You Have Something to Teach,{' '}
             <span className="bg-gradient-to-r from-[#4F46E5] to-[#FF6B2C] bg-clip-text text-transparent">
-              We Have a Place for You.
+              Leteski Has a Place for You.
             </span>
           </h2>
 
@@ -75,7 +75,7 @@ export default function Audience() {
           </ul>
 
           <p className="mx-auto mt-10 max-w-xl font-medium text-slate-700">
-            Whether you’re teaching full-time or exploring a new opportunity, we’re here to help you get started.
+            Whether you’re teaching full-time or exploring a new opportunity, Leteski can help you get started.
           </p>
 
           <motion.a href={config.teachUrl} whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }}

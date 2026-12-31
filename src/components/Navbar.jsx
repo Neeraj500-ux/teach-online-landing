@@ -56,7 +56,6 @@ function MagneticCta() {
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
-  const [show, setShow] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
   const [active, setActive] = useState('home')
@@ -67,8 +66,6 @@ export default function Navbar() {
 
   const update = (y) => {
     setScrolled(y > 20)
-    const r = document.getElementById('register')?.getBoundingClientRect()
-    setShow(y > 500 && !!r && (r.top > window.innerHeight || r.bottom < 0))
     let current = 'home'
     links.forEach(([id]) => {
       const el = document.getElementById(id)
@@ -189,18 +186,6 @@ export default function Navbar() {
           </nav>
         </div>
       </motion.header>
-
-      <AnimatePresence>
-        {show && !open && (
-          <motion.div initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={spring}
-            className="fixed inset-x-0 bottom-0 z-40 rounded-t-3xl bg-white/95 p-3 pb-[max(.75rem,env(safe-area-inset-bottom))] shadow-2xl md:hidden">
-            <a href="#register" className={`${cta} flex w-full py-3.5`}>
-              <Shine />
-              Register for Free
-            </a>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </MotionConfig>
   )
 }

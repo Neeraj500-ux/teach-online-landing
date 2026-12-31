@@ -71,10 +71,10 @@ export default function Problem() {
               <div className="relative rounded-[calc(2rem-2px)] bg-gradient-to-br from-white via-[#F4F5FF] to-[#FFF1E9] p-5 sm:p-8">
                 <CheckCircle2 size={36} aria-hidden className="text-[#16A34A]" />
                 <h3 className="mt-3 text-balance text-2xl font-extrabold leading-tight sm:text-3xl">
-                  We Help You Overcome These Barriers.
+                  Leteski Helps You Overcome These Barriers.
                 </h3>
                 <p className="mt-3 font-medium leading-7 text-slate-700 sm:text-lg">
-                  Focus on what you do best — teaching. We’ll help you establish and promote your online teaching presence.
+                  Get help setting up and promoting your online classes so you can focus on teaching.
                 </p>
                 <motion.a href={config.teachUrl} whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }}
                   className="mt-5 flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#FF6B2C] to-[#FF8A3D] px-6 py-3.5 font-bold text-white shadow-lg shadow-[#FF6B2C]/40 sm:inline-flex">

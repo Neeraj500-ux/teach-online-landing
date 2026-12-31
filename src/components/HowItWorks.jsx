@@ -2,8 +2,8 @@ import { useRef } from 'react'
 import { motion, MotionConfig, useScroll, useSpring, useReducedMotion } from 'framer-motion'
 
 const steps = [
-  ['Register Yourself', 'Complete our simple teacher registration form and share your area of expertise.', '#4F46E5'],
-  ['Connect With Our Team', 'Our team will understand your teaching goals and guide you through the onboarding process.', '#7C3AED'],
+  ['Register Yourself', 'Complete the teacher registration form on Leteski and share your area of expertise.', '#4F46E5'],
+  ['Connect With the Leteski Team', 'Discuss your teaching goals with the team and get guidance on the next steps.', '#7C3AED'],
   ['Establish Your Online Platform', 'Receive support to establish your online teaching presence and prepare your classes.', '#DB2777'],
   ['Promote & Start Teaching', 'Get marketing support to promote your classes, reach potential learners, and begin teaching online.', '#EA580C'],
 ]

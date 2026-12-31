@@ -5,7 +5,7 @@ import { config } from '../config'
 const fields = [['name','Full Name','Enter your full name','text','name'],['email','Email Address','Enter your email address','email','email'],['mobile','Mobile Number','Enter your mobile number','tel','tel'],['city','City','Enter your city','text','address-level2'],['subject','Subject / Area of Expertise','What would you like to teach?','text','off']]
 const selects = [['experience','Teaching Experience',['Fresher','Less than 1 year','1–3 years','3–5 years','More than 5 years']],['online','Do you currently teach online?',['Yes','No','Planning to start']]]
 const TOTAL = fields.length + selects.length
-const SUCCESS = 'Thank you for registering! Our team will connect with you regarding the next steps in your online teaching journey.'
+const SUCCESS = 'Thank you for registering! The Leteski team will contact you to explain the next steps.'
 
 const input = 'mt-1.5 w-full min-w-0 rounded-xl border-2 border-[#4F46E5]/15 bg-[#F6F7FF] px-4 py-3 text-base font-medium text-[#0F1535] outline-none transition-all duration-300 focus:-translate-y-0.5 focus:border-[#4F46E5] focus:bg-white focus:shadow-lg focus:shadow-[#4F46E5]/20'
 
@@ -67,7 +67,7 @@ export default function Register() {
               </motion.span>
             </h2>
             <motion.p {...rise(0.4)} className="mx-auto mt-4 max-w-xl text-base font-medium leading-8 text-slate-700 sm:text-lg lg:mx-0">
-              Fill out the registration form, and our team will connect with you to guide you through the next steps.
+              Fill out the registration form, and the Leteski team will guide you through the next steps.
             </motion.p>
           </div>
 
@@ -101,7 +101,7 @@ export default function Register() {
 
               <motion.label {...rise()} className="text-sm font-bold sm:col-span-2">
                 Additional Information (Optional)
-                <textarea className={input} name="goals" rows="3" placeholder="Tell us about your teaching goals." />
+                <textarea className={input} name="goals" rows="3" placeholder="What are your teaching goals?" />
               </motion.label>
 
               <motion.button whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }} disabled={sending}
