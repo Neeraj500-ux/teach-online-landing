@@ -125,7 +125,7 @@ export default function Navbar() {
           scrolled ? 'max-w-5xl shadow-2xl shadow-[#4F46E5]/20' : 'max-w-7xl shadow-lg shadow-[#4F46E5]/10'}`}>
           <nav className="relative rounded-[calc(2rem-1.5px)] bg-white/90 text-[#0F1535] backdrop-blur-xl">
             <div className="flex h-16 items-center justify-between gap-2 px-3 sm:pl-5">
-              <motion.div whileHover={{ scale: 1.04, rotate: -1 }} className="min-w-0 [&_*]:!text-[#0F1535] [&_svg]:!text-[#4F46E5]">
+              <motion.div whileHover={{ scale: 1.04, rotate: -1 }} className="flex shrink-0">
                 <Brand />
               </motion.div>
 

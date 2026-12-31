@@ -1,6 +1,8 @@
+import logo from './assets/images/leteski-logo.webp'
+
 export const config = {
   brand: 'Leteski',
-  logo: '',
+  logo,
   email: 'support@leteski.com',
   phone: '9311028585',
   homeUrl: 'https://leteski.com/',
