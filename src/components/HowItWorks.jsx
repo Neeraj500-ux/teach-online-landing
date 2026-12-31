@@ -9,14 +9,16 @@ const steps = [
 ]
 
 export default function HowItWorks() {
+  const section = useRef(null)
   const list = useRef(null)
   const still = useReducedMotion()
+  const { scrollYProgress: track } = useScroll({ target: section, offset: ['start 70%', 'end 70%'] })
   const { scrollYProgress } = useScroll({ target: list, offset: ['start 75%', 'end 60%'] })
   const fill = useSpring(scrollYProgress, { stiffness: 100, damping: 25 })
 
   return (
     <MotionConfig reducedMotion="user">
-      <section id="how" aria-labelledby="how-title" className="relative isolate overflow-hidden bg-gradient-to-b from-white via-[#EEF1FF] to-white py-14 text-[#0F1535] sm:py-24">
+      <section ref={section} id="how" aria-labelledby="how-title" className="relative isolate overflow-hidden bg-gradient-to-b from-white via-[#EEF1FF] to-white py-14 text-[#0F1535] sm:py-24">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute -left-28 top-16 h-80 w-80 rounded-full bg-[#4F46E5]/20 blur-3xl" />
           <div className="absolute -right-24 bottom-10 h-72 w-72 rounded-full bg-[#FF8A3D]/20 blur-3xl" />
@@ -34,9 +36,9 @@ export default function HowItWorks() {
           </div>
 
           <div ref={list} className="relative mt-10 sm:mt-14">
-            <div data-line aria-hidden className="absolute bottom-6 left-5 top-2 w-1 overflow-hidden rounded-full bg-[#4F46E5]/15 sm:left-7">
+            <motion.div aria-hidden style={{ scaleY: still ? 1 : track }} className="absolute bottom-6 left-5 top-2 w-1 origin-top overflow-hidden rounded-full bg-[#4F46E5]/15 sm:left-7">
               <motion.div className="h-full w-full origin-top bg-gradient-to-b from-[#4F46E5] to-[#FF6B2C]" style={{ scaleY: still ? 1 : fill }} />
-            </div>
+            </motion.div>
 
             <ol className="space-y-5 sm:space-y-7">
               {steps.map(([title, text, color], i) => (

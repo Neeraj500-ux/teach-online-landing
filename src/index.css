@@ -1,4 +1,16 @@
 @tailwind base;@tailwind components;@tailwind utilities;
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: Manrope;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2");
+}
 @layer base{body{@apply bg-white font-sans text-ink antialiased;overflow-x:clip}main{overflow-x:clip}h1,h2,h3{@apply font-display;text-wrap:balance}section{@apply scroll-mt-16}:focus-visible{outline:3px solid #ffc53d;outline-offset:3px}}
 @layer components{.wrap{@apply mx-auto max-w-6xl px-5}.sec{@apply py-14 md:py-24}.h2{@apply text-3xl font-extrabold leading-tight md:text-5xl}.lead{@apply mt-4 max-w-xl leading-relaxed opacity-80}
 .btn{@apply inline-flex min-h-12 items-center justify-center rounded-full px-6 font-bold transition duration-300 hover:-translate-y-1 hover:shadow-xl active:scale-95}.sun{@apply bg-sun text-pine}.green{@apply bg-leaf text-white}.line{@apply border border-current}
