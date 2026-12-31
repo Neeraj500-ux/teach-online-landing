@@ -7,7 +7,11 @@ import { Menu, X, ArrowUpRight } from 'lucide-react'
 import Brand from './Brand'
 import { config } from '../config'
 
-const links = [['home', 'Home'], ['how', 'How It Works'], ['register', 'Register']]
+const links = [
+  ['home', 'Home', '#home'],
+  ['how', 'How It Works', config.homeUrl],
+  ['register', 'Register', '#register'],
+]
 const cta = 'group relative isolate inline-flex items-center justify-center gap-1.5 overflow-hidden rounded-full bg-gradient-to-r from-[#FF6B2C] to-[#FF8A3D] font-bold text-white shadow-lg shadow-[#FF6B2C]/35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F46E5]'
 const spring = { type: 'spring', stiffness: 380, damping: 30 }
 
@@ -39,11 +43,11 @@ function MagneticCta() {
 
   return (
     <div onPointerMove={move} onPointerLeave={reset}>
-      <motion.a href="#register" style={{ x, y }} whileTap={{ scale: 0.95 }}
+      <motion.a href={config.teachUrl} style={{ x, y }} whileTap={{ scale: 0.95 }}
         className={`${cta} whitespace-nowrap px-4 py-2.5 sm:px-5`}>
         <Shine />
         <span className="sm:hidden">Teach</span>
-        <span className="hidden sm:inline">Become an Instructor</span>
+        <span className="hidden sm:inline">Become a Teacher</span>
         <ArrowUpRight size={17} className="transition-transform duration-300 group-hover:rotate-45" />
       </motion.a>
     </div>
@@ -90,9 +94,14 @@ export default function Navbar() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  const login = config.loginUrl
-    ? <a href={config.loginUrl} className="block rounded-full px-4 py-2.5 font-bold transition-colors hover:bg-[#4F46E5]/10 hover:text-[#4F46E5]">Login</a>
-    : <button disabled title="Login link pending" className="px-4 py-2.5 font-bold text-slate-400">Login</button>
+  const learnerLinks = (
+    <>
+      {config.loginUrl && <a href={config.loginUrl} className="block px-4 py-2.5 font-bold hover:text-[#4F46E5]">Login</a>}
+      <a href={config.learnUrl} className="block rounded-full border border-[#4F46E5]/30 px-4 py-2.5 font-bold text-[#4338CA] transition-colors hover:bg-[#4F46E5]/10">
+        Learn New Skills
+      </a>
+    </>
+  )
 
   return (
     <MotionConfig reducedMotion="user">
@@ -121,9 +130,9 @@ export default function Navbar() {
               </motion.div>
 
               <ul onMouseLeave={() => setHovered(null)} className="hidden rounded-full bg-slate-100/80 p-1 text-sm font-semibold lg:flex">
-                {links.map(([id, label]) => (
+                {links.map(([id, label, href]) => (
                   <li key={id} onMouseEnter={() => setHovered(id)}>
-                    <a href={`#${id}`} aria-current={active === id ? 'location' : undefined}
+                    <a href={href} aria-current={active === id ? 'location' : undefined}
                       className={`relative block whitespace-nowrap rounded-full px-4 py-2 transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4F46E5] ${active === id ? 'text-white' : 'hover:text-[#4F46E5]'}`}>
                       {hovered === id && active !== id && (
                         <motion.span layoutId="nav-hover" transition={spring} className="absolute inset-0 rounded-full bg-white shadow" />
@@ -138,7 +147,7 @@ export default function Navbar() {
               </ul>
 
               <div className="flex items-center gap-2 text-sm">
-                <div className="hidden sm:block">{login}</div>
+                <div className="hidden items-center sm:flex">{learnerLinks}</div>
                 <MagneticCta />
                 <motion.button onClick={() => setOpen(!open)} whileTap={{ scale: 0.88 }}
                   aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}
@@ -160,15 +169,15 @@ export default function Navbar() {
                   className="overflow-hidden lg:hidden">
                   <motion.div initial="hide" animate="show" variants={{ show: { transition: { staggerChildren: 0.07 } } }}
                     className="flex flex-col gap-1 border-t border-slate-100 p-3 font-semibold">
-                    {links.map(([id, label]) => (
-                      <motion.a key={id} href={`#${id}`} onClick={() => setOpen(false)}
+                    {links.map(([id, label, href]) => (
+                      <motion.a key={id} href={href} onClick={() => setOpen(false)}
                         variants={{ hide: { x: -24, opacity: 0 }, show: { x: 0, opacity: 1 } }}
                         className={`flex items-center justify-between rounded-2xl px-4 py-3 ${active === id ? 'bg-[#4F46E5] text-white' : 'active:bg-slate-100'}`}>
                         {label}
                         <ArrowUpRight size={18} />
                       </motion.a>
                     ))}
-                    <div className="text-center sm:hidden">{login}</div>
+                    <div className="text-center sm:hidden">{learnerLinks}</div>
                   </motion.div>
                 </motion.div>
               )}

@@ -1,5 +1,6 @@
 import { motion, MotionConfig } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
+import { config } from '../config'
 
 const who = [
   ['School Teachers', '#4F46E5'],
@@ -9,7 +10,7 @@ const who = [
   ['Freelance Educators', '#2563EB'],
   ['Professional Trainers', '#16A34A'],
   ['Industry Experts', '#D97706'],
-  ['Aspiring Instructors', '#7C3AED'],
+  ['Aspiring Teachers', '#7C3AED'],
   ['Creative Professionals', '#E11D48'],
   ['Skill-Based Mentors', '#0284C7'],
 ]
@@ -77,9 +78,9 @@ export default function Audience() {
             Whether you’re teaching full-time or exploring a new opportunity, we’re here to help you get started.
           </p>
 
-          <motion.a href="#register" whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }}
+          <motion.a href={config.teachUrl} whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }}
             className="group mt-5 flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#FF6B2C] to-[#FF8A3D] px-7 py-4 font-bold text-white shadow-[inset_0_2px_2px_rgba(255,255,255,.45),0_12px_24px_-6px_rgba(255,107,44,.6)] sm:inline-flex">
-            Join as an Instructor
+            Join as a Teacher
             <ArrowRight size={18} aria-hidden className="transition-transform group-hover:translate-x-1" />
           </motion.a>
         </div>

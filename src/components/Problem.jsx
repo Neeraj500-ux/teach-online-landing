@@ -1,6 +1,7 @@
 import { motion, MotionConfig } from 'framer-motion'
 import { IndianRupee, Megaphone, MonitorCog, Users, ArrowRight, CheckCircle2 } from 'lucide-react'
 import Reveal from './Reveal'
+import { config } from '../config'
 
 const items = [
   ['Expensive Platform Setup', 'Creating your own online teaching platform can require significant investment.', IndianRupee, '#22C55E'],
@@ -75,7 +76,7 @@ export default function Problem() {
                 <p className="mt-3 font-medium leading-7 text-slate-700 sm:text-lg">
                   Focus on what you do best — teaching. We’ll help you establish and promote your online teaching presence.
                 </p>
-                <motion.a href="#register" whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }}
+                <motion.a href={config.teachUrl} whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }}
                   className="mt-5 flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#FF6B2C] to-[#FF8A3D] px-6 py-3.5 font-bold text-white shadow-lg shadow-[#FF6B2C]/40 sm:inline-flex">
                   Start Teaching for Free
                   <ArrowRight size={18} aria-hidden />

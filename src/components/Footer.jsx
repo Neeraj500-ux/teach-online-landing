@@ -2,7 +2,22 @@ import { motion, MotionConfig } from 'framer-motion'
 import Brand from './Brand'
 import { config } from '../config'
 
-const links = [['Home','home'],['About Us','about'],['Benefits','benefits'],['How It Works','how'],['Become an Instructor','register'],['FAQs','faq']]
+const quickLinks = [
+  ['Home', '#home'],
+  ['About Us', config.aboutUrl],
+  ['Benefits', '#benefits'],
+  ['How It Works', config.homeUrl],
+  ['FAQs', '#faq'],
+  ['Contact Us', config.contactUrl],
+]
+const platformLinks = [
+  ['Explore Leteski', config.homeUrl],
+  ['Explore Categories', config.categoriesUrl],
+  ['Start Learning Today', config.learnUrl],
+  ['Become a Teacher', config.teachUrl],
+  ['Join Leteski Today', config.signupUrl],
+]
+const socialLinks = Object.entries(config.social).filter(([, url]) => url)
 const css = `
 @keyframes foot-wave { to { transform: translateX(-50%) } }
 @keyframes foot-flow { to { background-position: 200% 0 } }
@@ -17,17 +32,17 @@ const css = `
 const wave = 'M0 40 Q150 0 300 40 T600 40 T900 40 T1200 40 T1500 40 T1800 40 T2100 40 T2400 40 V80 H0 Z'
 const gradient = 'foot-flow bg-gradient-to-r from-[#818CF8] via-[#FF8A3D] to-[#818CF8] bg-clip-text text-transparent'
 
-const Item = ({ t, u }) => (
-  <li>
-    {u ? (
-      <a href={u} className="group inline-flex items-center gap-2 py-2 text-white/80 transition-all duration-300 hover:translate-x-1 hover:text-white">
-        <span aria-hidden className="h-0.5 w-0 rounded-full bg-[#FF8A3D] transition-all duration-300 group-hover:w-4" />
-        {t}
-      </a>
-    ) : (
-      <span className="inline-block py-2 text-white/50">{t} (pending)</span>
-    )}
-  </li>
+const LinkList = ({ links }) => (
+  <ul>
+    {links.map(([label, url]) => url && (
+      <li key={label}>
+        <a href={url} className="group inline-flex items-center gap-2 py-2 text-white/80 transition-all duration-300 hover:translate-x-1 hover:text-white">
+          <span aria-hidden className="h-0.5 w-0 shrink-0 rounded-full bg-[#FF8A3D] transition-all duration-300 group-hover:w-4" />
+          {label}
+        </a>
+      </li>
+    ))}
+  </ul>
 )
 
 const Column = ({ i, title, children, className = '' }) => (
@@ -59,20 +74,26 @@ export default function Footer() {
             <Column i={0} className="col-span-2 lg:col-span-1">
               <Brand />
               <p className="mt-3 max-w-sm leading-7 text-white/70">Helping passionate educators establish their online teaching presence and share their knowledge with the world.</p>
-              <p className="mt-4 break-words text-white/80">Email: {config.email || '[Official Email Address]'}</p>
-              <p className="mt-1 break-words text-white/80">Phone: {config.phone || '[Official Contact Number]'}</p>
+              <p className="mt-4 break-words text-white/80">Email: <a className="hover:underline" href={`mailto:${config.email}`}>{config.email}</a></p>
+              <p className="mt-1 break-words text-white/80">Phone: <a className="hover:underline" href={`tel:${config.phone}`}>{config.phone}</a></p>
             </Column>
 
             <Column i={1} title="Quick Links">
-              <ul>{links.map(([t, id]) => <Item key={id} t={t} u={'#' + id} />)}</ul>
+              <LinkList links={quickLinks} />
             </Column>
 
-            <Column i={2} title="Legal">
-              <ul>{Object.entries(config.legal).map(([t, u]) => <Item key={t} t={t} u={u} />)}</ul>
+            <Column i={2} title="Learn & Teach">
+              <LinkList links={platformLinks} />
             </Column>
 
-            <Column i={3} title="Social Media" className="col-span-2 lg:col-span-1">
-              <ul className="flex flex-wrap gap-x-5 lg:block">{Object.entries(config.social).map(([t, u]) => <Item key={t} t={t} u={u} />)}</ul>
+            <Column i={3} title="Legal" className="col-span-2 lg:col-span-1">
+              <LinkList links={Object.entries(config.legal)} />
+              {socialLinks.length > 0 && (
+                <>
+                  <h2 className="mb-3 mt-4 text-base font-extrabold text-[#FFB37A]">Social Media</h2>
+                  <LinkList links={socialLinks} />
+                </>
+              )}
             </Column>
           </div>
 

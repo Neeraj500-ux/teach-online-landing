@@ -1,5 +1,6 @@
 import { motion, MotionConfig } from 'framer-motion'
 import Reveal from './Reveal'
+import { config } from '../config'
 
 const items = [
   ['Zero Investment', 'Start your online teaching career without upfront investment.', '#22C55E'],
@@ -56,9 +57,9 @@ export default function Benefits() {
           </div>
 
           <div className="mt-8 text-center sm:mt-10">
-            <motion.a href="#register" whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }}
+            <motion.a href={config.teachUrl} whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }}
               className="flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#FF6B2C] to-[#FF8A3D] px-7 py-4 font-bold text-white shadow-lg shadow-[#FF6B2C]/40 sm:inline-flex">
-              Become an Instructor
+              Become a Teacher
             </motion.a>
           </div>
         </div>

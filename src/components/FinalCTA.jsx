@@ -57,24 +57,18 @@ export default function FinalCTA() {
             </ul>
 
             <motion.div {...rise(0.3)} className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <motion.a href="#register" whileHover={{ y: -3, scale: 1.04 }} whileTap={{ scale: 0.96 }}
+              <motion.a href={config.teachUrl} whileHover={{ y: -3, scale: 1.04 }} whileTap={{ scale: 0.96 }}
                 className={`${btn} bg-gradient-to-r from-[#FF6B2C] to-[#FF8A3D] text-white shadow-lg shadow-[#FF6B2C]/40`}>
-                <span className="relative">Become an Instructor for Free</span>
+                <span className="relative">Become a Teacher for Free</span>
                 {!still && (
                   <motion.span aria-hidden className="absolute inset-y-0 w-10 -skew-x-12 bg-white/40 blur-sm"
                     animate={{ left: ['-20%', '120%'] }} transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 2 }} />
                 )}
               </motion.a>
-              {config.email ? (
-                <motion.a href={`mailto:${config.email}`} whileHover={{ y: -3 }} whileTap={{ scale: 0.96 }}
-                  className={`${btn} border-2 border-[#4F46E5]/40 bg-white text-[#4338CA] transition-colors hover:bg-[#4F46E5] hover:text-white`}>
-                  Talk to Our Team
-                </motion.a>
-              ) : (
-                <button type="button" disabled title="Contact details pending" className={`${btn} border-2 border-slate-300 bg-white text-slate-500`}>
-                  Talk to Our Team
-                </button>
-              )}
+              <motion.a href={config.contactUrl} whileHover={{ y: -3 }} whileTap={{ scale: 0.96 }}
+                className={`${btn} border-2 border-[#4F46E5]/40 bg-white text-[#4338CA] transition-colors hover:bg-[#4F46E5] hover:text-white`}>
+                Contact Us
+              </motion.a>
             </motion.div>
 
             <motion.p {...rise(0.2)} className="mt-6 text-xs text-slate-600 sm:text-sm">No Investment. No Marketing Charges. Just New Opportunities.</motion.p>

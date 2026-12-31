@@ -114,7 +114,7 @@ export default function Register() {
               </motion.button>
 
               <p className="text-center text-xs text-slate-500 sm:col-span-2">
-                By submitting this form, you agree to be contacted regarding instructor registration and onboarding.
+                By submitting this form, you agree to be contacted regarding teacher registration and onboarding.
               </p>
 
               <div role="status" className="sm:col-span-2">

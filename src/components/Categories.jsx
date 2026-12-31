@@ -1,5 +1,6 @@
 import { motion, MotionConfig } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
+import { config } from '../config'
 
 const cats = [
   ['Academic Education', 'Mathematics, Science, English, Social Studies and more.', '#4F46E5'],
@@ -42,11 +43,17 @@ export default function Categories() {
             ))}
           </ul>
 
-          <motion.a href="#register" whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }}
-            className="group mt-10 flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#FF6B2C] to-[#FF8A3D] px-7 py-4 font-bold text-white shadow-[inset_0_2px_2px_rgba(255,255,255,.45),0_12px_24px_-6px_rgba(255,107,44,.6)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[#4F46E5] sm:inline-flex">
-            Teach Your Favourite Skill
-            <ArrowRight size={18} aria-hidden className="transition-transform group-hover:translate-x-1" />
-          </motion.a>
+          <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+            <motion.a href={config.teachUrl} whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }}
+              className="group flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#FF6B2C] to-[#FF8A3D] px-7 py-4 font-bold text-white shadow-[inset_0_2px_2px_rgba(255,255,255,.45),0_12px_24px_-6px_rgba(255,107,44,.6)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[#4F46E5]">
+              Teach Your Favourite Skill
+              <ArrowRight size={18} aria-hidden className="transition-transform group-hover:translate-x-1" />
+            </motion.a>
+            <motion.a href={config.signupUrl} whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }}
+              className="flex items-center justify-center rounded-full border-2 border-[#4F46E5]/40 bg-white px-7 py-4 font-bold text-[#4338CA] transition-colors hover:bg-[#4F46E5] hover:text-white">
+              Start Exchanging Skills
+            </motion.a>
+          </div>
         </div>
       </section>
     </MotionConfig>

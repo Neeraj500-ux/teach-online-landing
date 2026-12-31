@@ -1,4 +1,5 @@
 import { memo, useEffect, useRef, useState } from 'react'
+import { config } from '../config'
 import { motion, AnimatePresence, MotionConfig, useInView, useMotionValue, useSpring, useTransform, useReducedMotion, useMotionTemplate } from 'framer-motion'
 import { IndianRupee, MonitorPlay, Globe, Sparkles, Mic, MicOff, Video, VideoOff, MonitorUp, Hand, ArrowRight, Users, Megaphone, Calculator, Languages, FlaskConical, Music, Code2, Flower2, Palette, Landmark } from 'lucide-react'
 
@@ -218,12 +219,12 @@ export default function Hero() {
             </motion.p>
 
             <motion.div {...rise(0.75)} className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
-              <motion.a href="#register" whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }}
+              <motion.a href={config.teachUrl} whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }}
                 className="group relative flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-[#FF6B2C] to-[#FF8A3D] px-6 py-3.5 text-lg font-extrabold text-white shadow-[inset_0_2px_2px_rgba(255,255,255,.45),0_12px_24px_-6px_rgba(255,107,44,.6)] sm:px-7 sm:py-4">
                 Start Teaching for Free
                 <ArrowRight size={20} strokeWidth={2.75} aria-hidden className="transition-transform group-hover:translate-x-1" />
               </motion.a>
-              <motion.a href="#how" whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }}
+              <motion.a href={config.homeUrl} whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }}
                 className="flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3.5 text-lg font-extrabold transition-colors hover:border-[#4F46E5] hover:text-[#4F46E5] sm:px-7 sm:py-4">
                 How It Works
               </motion.a>

@@ -1,4 +1,5 @@
 import { motion, MotionConfig } from 'framer-motion'
+import { config } from '../config'
 
 const charges = [
   ['Initial Investment', '#4F46E5'],
@@ -98,10 +99,10 @@ export default function Investment() {
           <motion.div {...rise(0.3)} className="mt-8">
             <div className="relative sm:inline-block">
             <span aria-hidden className="invest-pulse absolute inset-0 rounded-full bg-[#FF8A3D]" />
-            <motion.a href="#register" whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.96 }}
+            <motion.a href={config.signupUrl} whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.96 }}
               className="relative flex items-center justify-center overflow-hidden rounded-full bg-gradient-to-r from-[#FF6B2C] to-[#FF8A3D] px-9 py-4 text-lg font-bold text-white shadow-xl shadow-[#FF6B2C]/40 sm:inline-flex">
               <span aria-hidden className="invest-shine absolute inset-y-0 w-10 -skew-x-12 bg-white/40 blur-sm" />
-              <span className="relative">Get Started for Free</span>
+              <span className="relative">Get Started</span>
             </motion.a>
             </div>
           </motion.div>
